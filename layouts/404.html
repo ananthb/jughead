@@ -1,12 +1,31 @@
 {{ define "main" }}
-  <main class="container" style="text-align: center;">
-    <div>
-      <img src="https://http.cat/404" alt="404 Cat" width="400" />
-    </div>
-    <div>
-      <h1>{{ T "page_not_found" | title }}</h1>
-      <p>{{ T "page_not_found_message" }}</p>
-      <a href='{{ relLangURL "" }}'>{{ T "return_home" }}</a>
-    </div>
-  </main>
+  {{- if eq .Site.Params.theme "synth" -}}
+    <main class="container synth-404">
+      <div class="synth-guru-box" role="alert">
+        <p class="synth-guru-title">Software Failure. Press left mouse button to continue.</p>
+        <p class="synth-guru-code">Guru Meditation #00000404.19860815</p>
+      </div>
+      <div class="synth-vhs-screen">
+        <div class="synth-vhs-osd">
+          <span>PLAY &#9654;</span>
+          <span>SP 0:04:04</span>
+        </div>
+        <p class="synth-vhs-signal">NO SIGNAL</p>
+        <h1>{{ T "page_not_found" | title }}</h1>
+        <p>{{ T "page_not_found_message" }}</p>
+        <a class="synth-404-home" href='{{ relLangURL "" }}'>&#9664;&#9664; {{ T "return_home" }}</a>
+      </div>
+    </main>
+  {{- else -}}
+    <main class="container" style="text-align: center;">
+      <div>
+        <img src="https://http.cat/404" alt="404 Cat" width="400" />
+      </div>
+      <div>
+        <h1>{{ T "page_not_found" | title }}</h1>
+        <p>{{ T "page_not_found_message" }}</p>
+        <a href='{{ relLangURL "" }}'>{{ T "return_home" }}</a>
+      </div>
+    </main>
+  {{- end -}}
 {{ end }}

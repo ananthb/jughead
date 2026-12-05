@@ -23,10 +23,12 @@ pygmentscodefencesguesssyntax = true
 # and setting the path here. Preferably a square png image.
 logo = "logo.svg"
 
-# Theme: "ink" (newspaper/OLED) or "earth" (rust/slate)
+# Theme: "ink" (newspaper/OLED), "earth" (rust/slate), or "synth" (80s Outrun / Memphis)
 theme = "ink"
 # Theme mode: "auto" (follows system), "light", or "dark"
 themeMode = "auto"
+# Optional marquee ticker text or string array for the "synth" theme
+# ticker = ["NOW PLAYING // SIDE A", "WELCOME TO JUGHEAD '86"]
 
 # Enable a service worker for offline access.
 #
@@ -41,8 +43,8 @@ description = "Demo site for Jughead, a blog theme for Hugo."
 mainSections = ["articles", "links"]
 
 # Display a link to the commit that built this site in your footer.
-# Requires enableGitInfo = true, and for your website to be public on GitHub.
-siteRepo = "ananthb/jughead"  # Site GitHub repository
+# Requires enableGitInfo = true. Accepts "owner/repo" (GitHub) or a full repository URL.
+siteRepo = "ananthb/jughead"  # Site repository
 
 # Configure the Giscus comment system.
 [params.giscus]

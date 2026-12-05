@@ -1,4 +1,33 @@
 <header class="container">
+  {{- if eq .Site.Params.theme "synth" }}
+    <div class="synth-backdrop" aria-hidden="true">
+      <div class="synth-sun"></div>
+      <div class="synth-grid"></div>
+    </div>
+    <div class="synth-controls" role="toolbar" aria-label="Theme controls">
+      <button
+        type="button"
+        class="synth-btn"
+        id="synth-mode-toggle"
+        aria-pressed="false"
+        title="Toggle dark and light mode"
+      >
+        <span class="synth-btn-led" aria-hidden="true"></span>
+        <span class="synth-btn-label">DARK</span>
+      </button>
+      <button
+        type="button"
+        class="synth-btn"
+        id="synth-crt-toggle"
+        aria-pressed="true"
+        title="Toggle CRT scanlines"
+      >
+        <span class="synth-btn-led" aria-hidden="true"></span>
+        <span class="synth-btn-label">CRT ON</span>
+      </button>
+    </div>
+  {{- end }}
+
   <nav id="site-nav">
     <ul>
       <li>
@@ -45,5 +74,33 @@
 
   {{- with .Site.Params.Subtitle -}}
     <p id="site-header-subtitle">{{ . | markdownify }}</p>
+  {{- end -}}
+
+  {{- if eq .Site.Params.theme "synth" }}
+    {{- $tickerItems := slice -}}
+    {{- with .Site.Params.ticker -}}
+      {{- if reflect.IsSlice . -}}
+        {{- $tickerItems = . -}}
+      {{- else -}}
+        {{- $tickerItems = slice (string .) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $tickerItems = slice "NOW PLAYING // SIDE A" "SYNTHWAVE '86 EDITION" "KONAMI OVERDRIVE READY" -}}
+      {{- $pages := .Site.RegularPages -}}
+      {{- with .Site.Params.mainSections -}}
+        {{- $pages = where $pages "Type" "in" . -}}
+      {{- end -}}
+      {{- $featured := first 3 (where $pages "Params.categories" "intersect" (slice "featured")) -}}
+      {{- range $featured -}}
+        {{- $tickerItems = $tickerItems | append (printf "★ %s" .Title) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $tickerText := delimit $tickerItems "  //  " -}}
+    <div class="synth-ticker" aria-label="Featured ticker">
+      <div class="synth-ticker-track">
+        <span class="synth-ticker-item">{{ $tickerText }}</span>
+        <span class="synth-ticker-item" aria-hidden="true">{{ $tickerText }}</span>
+      </div>
+    </div>
   {{- end -}}
 </header>

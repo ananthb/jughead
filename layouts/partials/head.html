@@ -1,6 +1,24 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+{{- if eq .Site.Params.theme "synth" }}
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var mode = localStorage.getItem("jughead-theme-mode");
+        if (mode === "light" || mode === "dark") {
+          root.setAttribute("data-theme", "synth-" + mode);
+        }
+        var crt = localStorage.getItem("jughead-crt");
+        if (crt === "off" || crt === "on") {
+          root.setAttribute("data-crt", crt);
+        }
+      } catch (e) {}
+    })();
+  </script>
+{{- end }}
+
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
 
 {{ partial "favicons.html" . }}
@@ -100,6 +118,15 @@ if (navigator.serviceWorker) {
   />
 {{ end }}
 
+{{- if eq .Site.Params.theme "synth" }}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..700;1,400&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+  />
+{{- end }}
+
 {{/* Load Pico CSS base and all custom CSS files from assets/css */}}
 {{/* Theme colors are handled by css/themes.css via data-theme attribute */}}
 {{ $styles := append (resources.Get "picocss/pico.css") (resources.Match "css/**.css") }}
@@ -122,3 +149,17 @@ if (navigator.serviceWorker) {
     />
   {{ end }}
 {{ end }}
+
+{{- if eq .Site.Params.theme "synth" }}
+  {{- $synthJS := resources.Get "js/synth.js" -}}
+  {{- if hugo.IsProduction }}
+    {{- $synthJS = $synthJS | minify | fingerprint -}}
+    <script
+      defer
+      src="{{ $synthJS.Permalink }}"
+      integrity="{{ $synthJS.Data.Integrity }}"
+    ></script>
+  {{- else }}
+    <script defer src="{{ $synthJS.Permalink }}"></script>
+  {{- end }}
+{{- end }}

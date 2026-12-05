@@ -57,16 +57,19 @@
         {{- end -}}.
       </small>
       {{ with .GitInfo }}
+        {{- $git := . -}}
         <small>
           {{ T "commit" | title }}
-          {{ if $.Site.Params.siteRepo }}
-            <a
-              href="https://github.com/{{ $.Site.Params.siteRepo }}/commit/{{ .Hash }}"
-            >
-              {{ .AbbreviatedHash }}
+          {{ with $.Site.Params.siteRepo }}
+            {{- $repoURL := strings.TrimSuffix "/" . -}}
+            {{- if not (or (strings.HasPrefix $repoURL "https://") (strings.HasPrefix $repoURL "http://")) -}}
+              {{- $repoURL = printf "https://github.com/%s" $repoURL -}}
+            {{- end -}}
+            <a href="{{ $repoURL }}/commit/{{ $git.Hash }}">
+              {{ $git.AbbreviatedHash }}
             </a>
           {{ else }}
-            {{ .AbbreviatedHash }}
+            {{ $git.AbbreviatedHash }}
           {{ end }}.
         </small>
       {{ end }}

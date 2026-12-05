@@ -1,4 +1,7 @@
 {{ define "main" }}
+  {{- if eq .Site.Params.theme "synth" }}
+    <div class="synth-progress" aria-hidden="true"></div>
+  {{- end }}
   <main class="container">
     <article>
       <header>

@@ -26,8 +26,9 @@ It features Giscus comments, Mermaid diagrams, and KaTeX formulae.
 - [KaTeX](https://katex.org) for rendering math formulae.
 - Reading time indicators.
 - Offline caching with a service worker.
-- Two themes: `ink` (newspaper/OLED) and `earth` (rust/slate).
+- Three themes: `ink` (newspaper/OLED), `earth` (rust/slate), and `synth` (80s Outrun Synthwave dark / Trapper Keeper Memphis light).
 - Auto light/dark mode with manual override option.
+- Interactive `synth` mode & CRT toggles, reading progress bar, marquee ticker, retro 404 screen, and Konami Code overdrive mode.
 - i18n support. Translations welcomed!
 
 ## Installation
@@ -51,9 +52,13 @@ Configure your theme in `hugo.toml`:
 
 ```toml
 [params]
-  theme = "ink"        # "ink" or "earth"
+  theme = "ink"        # "ink", "earth", or "synth"
   themeMode = "auto"   # "auto", "light", or "dark"
+  # Optional marquee ticker text or list of items (used by the "synth" theme)
+  # ticker = ["NOW PLAYING // SIDE A", "WELCOME TO 1986"]
 ```
+
+When using `theme = "synth"`, set `markup.highlight.noClasses = false` in `hugo.toml` if you want Chroma code blocks to use the built-in Synthwave '84 / Memphis syntax palettes.
 
 ### Custom Homepage
 

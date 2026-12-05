@@ -1,11 +1,11 @@
 /* Theme System
 
-   Themes: ink, earth
+   Themes: ink, earth, synth
    Modes: auto (default), light, dark
 
    Config in hugo.toml:
      [params]
-       theme = "ink"      # or "earth"
+       theme = "ink"      # "ink", "earth", or "synth"
        themeMode = "auto" # or "light" or "dark"
 */
 
@@ -180,7 +180,92 @@ html:root[data-theme="earth-dark"] {
 }
 
 /* ============================================
-   Common overrides for both themes
+   SYNTH THEME - 80s Outrun & Trapper Keeper
+   ============================================ */
+
+/* Synth Light - Trapper Keeper / 80s Memphis */
+html:root[data-theme="synth"],
+html:root[data-theme="synth-light"] {
+  --pico-background-color: #fffdf5;
+  --pico-color: #1a0933;
+  --pico-h1-color: #1a0933;
+  --pico-h2-color: #1a0933;
+  --pico-h3-color: #5b21b6;
+  --pico-h4-color: #1a0933;
+  --pico-muted-color: #4c3575;
+  --pico-muted-border-color: #d6c8ed;
+  --pico-primary: #ff1e8e;
+  --pico-primary-background: #ff1e8e;
+  --pico-primary-border: #1a0933;
+  --pico-primary-underline: rgba(255, 30, 142, 0.55);
+  --pico-primary-hover: #5b21b6;
+  --pico-primary-hover-background: #00b8a9;
+  --pico-primary-hover-border: #1a0933;
+  --pico-primary-focus: rgba(255, 30, 142, 0.3);
+  --pico-primary-inverse: #fffdf5;
+  --pico-card-background-color: #ffffff;
+  --pico-card-border-color: #1a0933;
+  --pico-code-background-color: #f4ecff;
+  --pico-code-color: #1a0933;
+  color-scheme: light;
+}
+
+/* Synth Dark - Outrun Synthwave */
+html:root[data-theme="synth-dark"] {
+  --pico-background-color: #090014;
+  --pico-color: #f4eaff;
+  --pico-h1-color: #ffe600;
+  --pico-h2-color: #00f0ff;
+  --pico-h3-color: #ff2a85;
+  --pico-h4-color: #b967ff;
+  --pico-muted-color: #c2b0e0;
+  --pico-muted-border-color: #361963;
+  --pico-primary: #ff2a85;
+  --pico-primary-background: #ff2a85;
+  --pico-primary-border: #ff2a85;
+  --pico-primary-underline: rgba(0, 240, 255, 0.55);
+  --pico-primary-hover: #00f0ff;
+  --pico-primary-hover-background: #b967ff;
+  --pico-primary-hover-border: #00f0ff;
+  --pico-primary-focus: rgba(255, 42, 133, 0.35);
+  --pico-primary-inverse: #090014;
+  --pico-card-background-color: #140729;
+  --pico-card-border-color: #4c1d95;
+  --pico-code-background-color: #0d0221;
+  --pico-code-color: #f4eaff;
+  color-scheme: dark;
+}
+
+/* Synth Auto - follows system preference */
+@media (prefers-color-scheme: dark) {
+  html:root[data-theme="synth"] {
+    --pico-background-color: #090014;
+    --pico-color: #f4eaff;
+    --pico-h1-color: #ffe600;
+    --pico-h2-color: #00f0ff;
+    --pico-h3-color: #ff2a85;
+    --pico-h4-color: #b967ff;
+    --pico-muted-color: #c2b0e0;
+    --pico-muted-border-color: #361963;
+    --pico-primary: #ff2a85;
+    --pico-primary-background: #ff2a85;
+    --pico-primary-border: #ff2a85;
+    --pico-primary-underline: rgba(0, 240, 255, 0.55);
+    --pico-primary-hover: #00f0ff;
+    --pico-primary-hover-background: #b967ff;
+    --pico-primary-hover-border: #00f0ff;
+    --pico-primary-focus: rgba(255, 42, 133, 0.35);
+    --pico-primary-inverse: #090014;
+    --pico-card-background-color: #140729;
+    --pico-card-border-color: #4c1d95;
+    --pico-code-background-color: #0d0221;
+    --pico-code-color: #f4eaff;
+    color-scheme: dark;
+  }
+}
+
+/* ============================================
+   Common overrides for all themes
    ============================================ */
 
 html:root[data-theme] {
