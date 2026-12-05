@@ -5,8 +5,8 @@
   <img src="https://raw.githubusercontent.com/ananthb/jughead/main/images/logo.svg" alt="Jughead" width="64">
 </picture>
 
-Jughead is a simple and powerful blog theme for Hugo.
-It features Giscus comments, Mermaid diagrams, and KaTeX formulae.
+Jughead is a versatile blog theme for Hugo with three built-in aesthetics: `ink` (newspaper/OLED), `earth` (rust/slate), and `synth` (80s Outrun Synthwave dark / Trapper Keeper Memphis light).
+It also features Giscus comments, Mermaid diagrams, KaTeX formulae, and offline service worker caching.
 
 ![screenshot](https://raw.githubusercontent.com/ananthb/jughead/main/images/screenshot.png)
 

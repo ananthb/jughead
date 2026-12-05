@@ -17,6 +17,10 @@ pygmentsstyle = "monokai"
 pygmentscodefences = true
 pygmentscodefencesguesssyntax = true
 
+[markup]
+  [markup.highlight]
+    noClasses = false
+
 # Site parameters
 [params]
 # Add a logo to your site by placing an image in the assets directory
@@ -24,7 +28,7 @@ pygmentscodefencesguesssyntax = true
 logo = "logo.svg"
 
 # Theme: "ink" (newspaper/OLED), "earth" (rust/slate), or "synth" (80s Outrun / Memphis)
-theme = "ink"
+theme = "synth"
 # Theme mode: "auto" (follows system), "light", or "dark"
 themeMode = "auto"
 # Optional marquee ticker text or string array for the "synth" theme
