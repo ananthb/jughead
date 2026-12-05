@@ -1,7 +1,7 @@
 name = "Jughead"
 license = "GPL-3.0-only"
 licenselink = "https://github.com/ananthb/jughead/blob/main/LICENSE"
-description = """Jughead is a versatile blog theme for Hugo featuring three built-in aesthetics: ink (newspaper/OLED), earth (rust/slate), and synth (80s Outrun synthwave dark / Trapper Keeper Memphis light).
+description = """Jughead is a versatile blog theme for Hugo featuring three built-in themes: ink, earth, and synth.
 It includes Giscus comments, Mermaid diagrams, and KaTeX formulae."""
 homepage = "https://github.com/ananthb/jughead"
 demosite = "https://ananthb.github.io/jughead/"

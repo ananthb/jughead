@@ -5,7 +5,7 @@
   <img src="https://raw.githubusercontent.com/ananthb/jughead/main/images/logo.svg" alt="Jughead" width="64">
 </picture>
 
-Jughead is a versatile blog theme for Hugo with three built-in aesthetics: `ink` (newspaper/OLED), `earth` (rust/slate), and `synth` (80s Outrun Synthwave dark / Trapper Keeper Memphis light).
+Jughead is a versatile blog theme for Hugo with three built-in themes: `ink`, `earth`, and `synth`.
 It also features Giscus comments, Mermaid diagrams, KaTeX formulae, and offline service worker caching.
 
 ![screenshot](https://raw.githubusercontent.com/ananthb/jughead/main/images/screenshot.png)
@@ -26,7 +26,7 @@ It also features Giscus comments, Mermaid diagrams, KaTeX formulae, and offline 
 - [KaTeX](https://katex.org) for rendering math formulae.
 - Reading time indicators.
 - Offline caching with a service worker.
-- Three themes: `ink` (newspaper/OLED), `earth` (rust/slate), and `synth` (80s Outrun Synthwave dark / Trapper Keeper Memphis light).
+- Three themes: `ink`, `earth`, and `synth`.
 - Auto light/dark mode with manual override option.
 - Interactive `synth` mode & CRT toggles, reading progress bar, marquee ticker, retro 404 screen, and Konami Code overdrive mode.
 - i18n support. Translations welcomed!
