@@ -52,11 +52,6 @@ html:root[data-theme="synth-light"] {
 
   --synth-outrun-display: none;
   --synth-memphis-display: block;
-  --synth-crt-opacity: 0;
-
-  --synth-ticker-bg: #ffde00;
-  --synth-ticker-color: #1a0933;
-  --synth-ticker-shadow: 4px 4px 0 #1a0933;
 
   --synth-progress-bg: linear-gradient(
     90deg,
@@ -145,11 +140,6 @@ html:root[data-theme="synth-dark"] {
 
   --synth-outrun-display: block;
   --synth-memphis-display: none;
-  --synth-crt-opacity: 0.58;
-
-  --synth-ticker-bg: rgba(13, 2, 33, 0.9);
-  --synth-ticker-color: #05ffa1;
-  --synth-ticker-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
 
   --synth-progress-bg: linear-gradient(
     90deg,
@@ -242,11 +232,6 @@ html:root[data-theme="synth-dark"] {
 
     --synth-outrun-display: block;
     --synth-memphis-display: none;
-    --synth-crt-opacity: 0.58;
-
-    --synth-ticker-bg: rgba(13, 2, 33, 0.9);
-    --synth-ticker-color: #05ffa1;
-    --synth-ticker-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
 
     --synth-progress-bg: linear-gradient(
       90deg,
@@ -287,7 +272,7 @@ html:root[data-theme="synth-dark"] {
 }
 
 /* --------------------------------------------------------------------------
-   2. Base Canvas, CRT Scanlines & Focus States
+   2. Base Canvas & Focus States
    -------------------------------------------------------------------------- */
 
 html:root[data-theme^="synth"] body {
@@ -379,7 +364,7 @@ html[data-theme="synth-dark"] body > main.container > section > h2 {
 }
 
 /* --------------------------------------------------------------------------
-   3. Header Stage, Outrun Sun & Horizon Grid, Controls & Ticker
+   3. Header Stage, Outrun Sun & Horizon Grid, Controls
    -------------------------------------------------------------------------- */
 
 html[data-theme^="synth"] > body > header.container {
@@ -1420,10 +1405,6 @@ html[data-theme^="synth"] .synth-404-home:hover {
 /* --------------------------------------------------------------------------
    9. Konami Code Overdrive Mode
    -------------------------------------------------------------------------- */
-
-html[data-theme^="synth"][data-overdrive="on"] .synth-grid {
-  animation-duration: 0.65s;
-}
 
 html[data-theme^="synth"][data-overdrive="on"] > body > header.container,
 html[data-theme^="synth"][data-overdrive="on"] .post-list li,

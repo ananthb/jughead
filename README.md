@@ -28,7 +28,7 @@ It also features Giscus comments, Mermaid diagrams, KaTeX formulae, and offline 
 - Offline caching with a service worker.
 - Three themes: `ink`, `earth`, and `synth`.
 - Auto light/dark mode with manual override option.
-- Interactive `synth` mode & CRT toggles, reading progress bar, marquee ticker, retro 404 screen, and Konami Code overdrive mode.
+- The `synth` theme includes a light/dark toggle, reading progress bar, retro 404 screen, and Konami Code overdrive mode.
 - i18n support. Translations welcomed!
 
 ## Installation
@@ -54,8 +54,6 @@ Configure your theme in `hugo.toml`:
 [params]
   theme = "ink"        # "ink", "earth", or "synth"
   themeMode = "auto"   # "auto", "light", or "dark"
-  # Optional marquee ticker text or list of items (used by the "synth" theme)
-  # ticker = ["NOW PLAYING // SIDE A", "WELCOME TO 1986"]
 ```
 
 When using `theme = "synth"`, set `markup.highlight.noClasses = false` in `hugo.toml` if you want Chroma code blocks to use the built-in Synthwave '84 / Memphis syntax palettes.

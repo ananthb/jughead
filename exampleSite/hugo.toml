@@ -31,8 +31,6 @@ logo = "logo.svg"
 theme = "synth"
 # Theme mode: "auto" (follows system), "light", or "dark"
 themeMode = "auto"
-# Optional marquee ticker text or string array for the "synth" theme
-# ticker = ["NOW PLAYING // SIDE A", "WELCOME TO JUGHEAD '86"]
 
 # Enable a service worker for offline access.
 #
