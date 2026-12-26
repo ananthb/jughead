@@ -5,6 +5,19 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  summary {
+    transition: none;
+  }
+}
+
 /* Smooth transitions for interactive elements */
 a,
 button,

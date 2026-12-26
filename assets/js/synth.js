@@ -2,7 +2,6 @@
   "use strict";
 
   var MODE_KEY = "jughead-theme-mode";
-  var CRT_KEY = "jughead-crt";
   var KONAMI = [
     "ArrowUp",
     "ArrowUp",
@@ -43,13 +42,6 @@
     return darkQuery && darkQuery.matches ? "dark" : "light";
   }
 
-  function getEffectiveCrt() {
-    var attr = root.getAttribute("data-crt");
-    if (attr === "off" || attr === "on") return attr;
-    var saved = readStorage(CRT_KEY);
-    return saved === "off" ? "off" : "on";
-  }
-
   function updateButtonLabel(btn, text) {
     if (!btn) return;
     var span = btn.querySelector(".synth-btn-label");
@@ -73,33 +65,15 @@
     updateButtonLabel(btn, isDark ? "DARK" : "LIGHT");
   }
 
-  function syncCrtButton(btn) {
-    if (!btn) return;
-    var isOn = getEffectiveCrt() !== "off";
-    btn.setAttribute("aria-pressed", isOn ? "true" : "false");
-    btn.setAttribute(
-      "aria-label",
-      isOn
-        ? "CRT scanlines on. Click to disable."
-        : "CRT scanlines off. Click to enable."
-    );
-    updateButtonLabel(btn, isOn ? "CRT ON" : "CRT OFF");
-  }
-
   function initControls() {
     var savedMode = readStorage(MODE_KEY);
     if (savedMode === "light" || savedMode === "dark") {
       root.setAttribute("data-theme", "synth-" + savedMode);
     }
 
-    var crtState = getEffectiveCrt();
-    root.setAttribute("data-crt", crtState);
-
     var modeBtn = document.getElementById("synth-mode-toggle");
-    var crtBtn = document.getElementById("synth-crt-toggle");
 
     syncModeButton(modeBtn);
-    syncCrtButton(crtBtn);
 
     if (modeBtn) {
       modeBtn.addEventListener("click", function () {
@@ -107,15 +81,6 @@
         root.setAttribute("data-theme", "synth-" + nextMode);
         writeStorage(MODE_KEY, nextMode);
         syncModeButton(modeBtn);
-      });
-    }
-
-    if (crtBtn) {
-      crtBtn.addEventListener("click", function () {
-        var nextCrt = getEffectiveCrt() === "off" ? "on" : "off";
-        root.setAttribute("data-crt", nextCrt);
-        writeStorage(CRT_KEY, nextCrt);
-        syncCrtButton(crtBtn);
       });
     }
 

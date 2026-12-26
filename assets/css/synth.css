@@ -300,32 +300,6 @@ html:root[data-theme^="synth"] body {
   position: relative;
 }
 
-/* Subtle CRT scanline + vignette overlay (dark mode only; toggled by data-crt) */
-html[data-theme^="synth"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9998;
-  opacity: var(--synth-crt-opacity, 0);
-  background: radial-gradient(
-      circle at center,
-      transparent 56%,
-      rgba(4, 0, 12, 0.52) 100%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 0px,
-      rgba(0, 0, 0, 0) 2px,
-      rgba(0, 0, 0, 0.24) 3px,
-      rgba(0, 0, 0, 0.24) 4px
-    );
-}
-
-html[data-theme^="synth"][data-crt="off"] body::after {
-  display: none;
-}
-
 html[data-theme^="synth"] :focus-visible {
   outline: 2.5px solid var(--synth-cyan);
   outline-offset: 3px;
@@ -545,19 +519,9 @@ html[data-theme^="synth"] .synth-grid {
   transform: perspective(300px) rotateX(54deg);
   border-top: 2px solid #00f0ff;
   box-shadow: 0 -2px 18px rgba(0, 240, 255, 0.82);
-  animation: synth-grid-scroll 2.4s linear infinite;
 }
 
-@keyframes synth-grid-scroll {
-  from {
-    background-position: 0 0, 0 0;
-  }
-  to {
-    background-position: 0 0, 0 26px;
-  }
-}
-
-/* Header Toolbar Controls (Mode + CRT toggles) */
+/* Header Toolbar Controls (Mode toggle) */
 html[data-theme^="synth"] .synth-controls {
   display: flex;
   justify-content: flex-end;
@@ -851,47 +815,6 @@ html[data-theme="synth-dark"] #site-header-subtitle {
     background: rgba(9, 0, 20, 0.72);
     border: 1px solid rgba(185, 103, 255, 0.45);
     text-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
-  }
-}
-
-/* Neon Marquee / Arcade Ticker */
-html[data-theme^="synth"] .synth-ticker {
-  overflow: hidden;
-  white-space: nowrap;
-  padding: 0.45rem 0.75rem;
-  background: var(--synth-ticker-bg);
-  color: var(--synth-ticker-color);
-  border: var(--synth-border-width) solid var(--synth-border-color);
-  border-radius: 4px;
-  box-shadow: var(--synth-ticker-shadow);
-  font-family: var(--pico-font-family-monospace);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-html[data-theme^="synth"] .synth-ticker-track {
-  display: flex;
-  width: max-content;
-  animation: synth-marquee 30s linear infinite;
-}
-
-html[data-theme^="synth"] .synth-ticker:hover .synth-ticker-track,
-html[data-theme^="synth"] .synth-ticker:focus-within .synth-ticker-track {
-  animation-play-state: paused;
-}
-
-html[data-theme^="synth"] .synth-ticker-item {
-  padding-inline-end: 3.5rem;
-}
-
-@keyframes synth-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
   }
 }
 
@@ -1550,35 +1473,20 @@ html[data-theme^="synth"] .synth-overdrive-banner {
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme^="synth"] body::after {
-    display: none;
+  html[data-theme^="synth"] *,
+  html[data-theme^="synth"] *::before,
+  html[data-theme^="synth"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
-  html[data-theme^="synth"] .synth-grid,
-  html[data-theme^="synth"] .synth-guru-box,
-  html[data-theme^="synth"][data-overdrive="on"] > body > header.container,
-  html[data-theme^="synth"][data-overdrive="on"] .post-list li,
-  html[data-theme^="synth"][data-overdrive="on"] article {
-    animation: none;
-  }
-
-  html[data-theme^="synth"] .synth-ticker {
-    overflow-x: auto;
-  }
-
-  html[data-theme^="synth"] .synth-ticker-track {
-    animation: none;
-    width: auto;
-  }
-
-  html[data-theme^="synth"] .synth-ticker-item[aria-hidden="true"] {
-    display: none;
-  }
-
-  html[data-theme^="synth"] .synth-progress,
-  html[data-theme^="synth"] .post-list li,
-  html[data-theme^="synth"] .synth-btn {
-    transition: none;
+  html[data-theme^="synth"] .synth-btn:hover,
+  html[data-theme^="synth"] #site-nav > ul:last-child a:hover,
+  html[data-theme^="synth"] #site-header-social a:hover,
+  html[data-theme^="synth"] .post-list li:hover {
+    transform: none !important;
   }
 }
 

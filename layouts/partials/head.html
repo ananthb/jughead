@@ -10,10 +10,6 @@
         if (mode === "light" || mode === "dark") {
           root.setAttribute("data-theme", "synth-" + mode);
         }
-        var crt = localStorage.getItem("jughead-crt");
-        if (crt === "off" || crt === "on") {
-          root.setAttribute("data-crt", crt);
-        }
       } catch (e) {}
     })();
   </script>
