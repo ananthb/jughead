@@ -1,7 +1,8 @@
 (function () {
   "use strict";
 
-  var MODE_KEY = "jughead-theme-mode";
+  var root = document.documentElement;
+  var MODE_KEY = root.dataset.themeStorageKey || "jughead-theme-mode";
   var KONAMI = [
     "ArrowUp",
     "ArrowUp",
@@ -15,7 +16,6 @@
     "a"
   ];
 
-  var root = document.documentElement;
   var darkQuery =
     window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -29,17 +29,23 @@
 
   function writeStorage(key, value) {
     try {
-      localStorage.setItem(key, value);
+      if (value === "auto") {
+        localStorage.removeItem(key);
+      } else {
+        localStorage.setItem(key, value);
+      }
     } catch (_) {}
+  }
+
+  function systemMode() {
+    return darkQuery && darkQuery.matches ? "dark" : "light";
   }
 
   function getEffectiveMode() {
     var attr = root.getAttribute("data-theme") || "synth";
     if (attr === "synth-dark") return "dark";
     if (attr === "synth-light") return "light";
-    var saved = readStorage(MODE_KEY);
-    if (saved === "dark" || saved === "light") return saved;
-    return darkQuery && darkQuery.matches ? "dark" : "light";
+    return systemMode();
   }
 
   function updateButtonLabel(btn, text) {
@@ -78,8 +84,9 @@
     if (modeBtn) {
       modeBtn.addEventListener("click", function () {
         var nextMode = getEffectiveMode() === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", "synth-" + nextMode);
-        writeStorage(MODE_KEY, nextMode);
+        var useAuto = root.dataset.themeDefault === "synth" && nextMode === systemMode();
+        root.setAttribute("data-theme", useAuto ? "synth" : "synth-" + nextMode);
+        writeStorage(MODE_KEY, useAuto ? "auto" : nextMode);
         syncModeButton(modeBtn);
       });
     }

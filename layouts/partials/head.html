@@ -5,8 +5,11 @@
   <script>
     (function () {
       var root = document.documentElement;
+      var key = {{ .Site.Params.themeStorageKey | default "jughead-theme-mode" }};
+      root.dataset.themeStorageKey = key;
+      root.dataset.themeDefault = root.dataset.theme;
       try {
-        var mode = localStorage.getItem("jughead-theme-mode");
+        var mode = localStorage.getItem(key);
         if (mode === "light" || mode === "dark") {
           root.setAttribute("data-theme", "synth-" + mode);
         }
