@@ -56,6 +56,9 @@ Configure your theme in `hugo.toml`:
   themeMode = "auto"   # "auto", "light", or "dark"
 ```
 
+The synth theme saves the reader’s choice in local storage under `jughead-theme-mode`.
+Set `params.themeStorageKey` to a site-specific key to keep preferences separate for sites sharing an origin.
+
 When using `theme = "synth"`, set `markup.highlight.noClasses = false` in `hugo.toml` if you want Chroma code blocks to use the built-in Synthwave '84 / Memphis syntax palettes.
 
 ### Custom Homepage
